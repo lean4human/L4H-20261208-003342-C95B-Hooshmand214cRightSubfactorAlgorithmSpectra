@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-003342-C95B-Hooshmand214cRightSubfactorAlgorithmSpectra",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Realize each of the two spectra \\(\\mathbb Z_{>0}\\) and \\(\\mathbb Z_{>0}\\cup\\{\\aleph_0\\}\\) as the set of all right subfactor algorithm (RSFA) numbers for a subset \\(A\\) of an infinite group \\(G\\). For each spectrum, a single pair \\(G,A\\) must realize it exactly.\n\nWrite \\(D=A^{-1}A\\). Choose \\(g_0\\in G\\) arbitrarily. At each subsequent step choose \\(g_j\\notin \\bigcup_{i<j} Dg_i\\) if this union has yet to cover \\(G\\). A finite run has number \\(N\\) when the union first covers \\(G\\) at \\(Dg_0\\cup\\cdots\\cup Dg_N\\), so the run has \\(N+1\\) choices. A legal run over all natural-number indices, with every finite prefix leaving a point uncovered, has number \\(\\aleph_0\\). Its full union may or may not cover \\(G\\).\n\nThe source also observes that the spectrum cannot be \\(\\mathbb Z_{>0}\\cup\\{0\\}\\). If one translate covers \\(G\\), then \\(D=G\\) and every run stops with index \\(0\\).",
+          "title": "Hooshmand’s Problem 2.14(c) on exact spectra of the right subfactor algorithm",
+          "value": "Both spectra require unbounded finite stopping indices for one subset. They test whether those finite runs can coexist with an infinite run, or occur when every legal run eventually stops."
+        },
+        "zh": {
+          "statement": "对 \\(\\mathbb Z_{>0}\\) 和 \\(\\mathbb Z_{>0}\\cup\\{\\aleph_0\\}\\) 这两个谱，分别构造一个无限群 \\(G\\) 与其子集 \\(A\\)，使 \\(A\\) 的右子因子算法（RSFA）数的全体恰为指定的谱。每个谱内的所有要求由同一对 \\(G,A\\) 实现。\n\n令 \\(D=A^{-1}A\\)。首项 \\(g_0\\in G\\) 任取。若已选项的右平移之并尚未覆盖 \\(G\\)，下一项 \\(g_j\\) 必须取在 \\(\\bigcup_{i<j}Dg_i\\) 之外。有限运行的算法数是首次使 \\(Dg_0\\cup\\cdots\\cup Dg_N\\) 覆盖 \\(G\\) 的指标 \\(N\\)，此时共选取 \\(N+1\\) 项。若运行在所有自然数指标上合法，且每个有限前缀都留有未覆盖的点，其算法数为 \\(\\aleph_0\\)。全部右平移之并可以覆盖 \\(G\\)，也可以留有未覆盖的点。\n\n原文还指出，谱不可能是 \\(\\mathbb Z_{>0}\\cup\\{0\\}\\)。若单个右平移覆盖 \\(G\\)，则 \\(D=G\\)，从任何首项出发都在指标 \\(0\\) 停止。",
+          "title": "Hooshmand 问题 2.14(c)：右子因子算法的精确谱",
+          "value": "两个谱都要求同一个子集的有限停止指标无上界。问题考察这种现象能否和无限运行并存，以及能否在每条合法运行最终都停止时出现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Hadi Hooshmand"
+        ],
+        "locator": "§2.2, Problem 2.14(c), printed p. 13",
+        "path": "README.md",
+        "prior_credit": "Hooshmand posed Problem 2.14(c) in arXiv:2604.08724v1. The trureturing contributors later proved both exact spectra in D5.S3.Arith.Additive.HooshmandProblem214c.result at 5946c2135a8058501e3e5253290a7f766ae1443c.",
+        "revision": "ea5a36050d15f9537c660732c5b59abd2f237df1",
+        "sha256": "813c29ec7e0169949432846210d9dbe257cc240c2ed61dddb401362f350489ff"
+      },
+      "state": "preparing",
+      "target_digest": "bb68d065eee924cdda43c2e61bf70ad56a7784579cc8b16d3178f8f6c21538f8"
+    }
+  }
 }
