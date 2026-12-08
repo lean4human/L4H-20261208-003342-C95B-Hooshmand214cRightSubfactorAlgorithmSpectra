@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Realize each of the two spectra",
+      "id": "exact-two-spectra",
+      "lean_fragment": "∀ includeInfinite : Bool, ∃ (G : Type) (_ : Group G) (_ : Infinite G) (A : Set G),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each subsequent step choose \\(g_j\\notin \\bigcup_{i<j} Dg_i\\) if this union has yet to cover \\(G\\).",
+      "id": "greedy-right-translates",
+      "lean_fragment": "∀ ⦃i j : ι⦄, i < j → f j ∉ (A⁻¹ * A) * {f i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite run has number \\(N\\) when the union first covers \\(G\\) at \\(Dg_0\\cup\\cdots\\cup Dg_N\\), so the run has \\(N+1\\) choices.",
+      "id": "least-finite-index",
+      "lean_fragment": "∃ f : Fin (N + 1) → G, Hooshmand214c.Greedy A f ∧ Hooshmand214c.Covers A f ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A legal run over all natural-number indices, with every finite prefix leaving a point uncovered, has number \\(\\aleph_0\\). Its full union may or may not cover \\(G\\).",
+      "id": "infinite-marker",
+      "lean_fragment": "∃ f : ℕ → G, Hooshmand214c.Greedy A f ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The source also observes that the spectrum cannot be \\(\\mathbb Z_{>0}\\cup\\{0\\}\\). If one translate covers \\(G\\), then \\(D=G\\) and every run stops with index \\(0\\).",
+      "id": "zero-index-note",
+      "lean_fragment": "∀ N : Option ℕ, Hooshmand214c.IsRSFANumber A N ↔",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ea5a36050d15f9537c660732c5b59abd2f237df1",
+  "reading": {
+    "en": {
+      "contribution": "Encodes both exact spectra, the least-covering index convention and the infinite marker with no full-union condition.",
+      "credit": "Mohammad Hadi Hooshmand posed Problem 2.14(c) in arXiv:2604.08724v1. The trureturing contributors later proved both spectra at commit 5946c2135a8058501e3e5253290a7f766ae1443c in D5.S3.Arith.Additive.HooshmandProblem214c.result.",
+      "motivation": "Both spectra require unbounded finite stopping indices for one subset. They test whether those finite runs can coexist with an infinite run, or occur when every legal run eventually stops.",
+      "statement": "Realize each of the two spectra \\(\\mathbb Z_{>0}\\) and \\(\\mathbb Z_{>0}\\cup\\{\\aleph_0\\}\\) as the set of all right subfactor algorithm (RSFA) numbers for a subset \\(A\\) of an infinite group \\(G\\). For each spectrum, a single pair \\(G,A\\) must realize it exactly.\n\nWrite \\(D=A^{-1}A\\). Choose \\(g_0\\in G\\) arbitrarily. At each subsequent step choose \\(g_j\\notin \\bigcup_{i<j} Dg_i\\) if this union has yet to cover \\(G\\). A finite run has number \\(N\\) when the union first covers \\(G\\) at \\(Dg_0\\cup\\cdots\\cup Dg_N\\), so the run has \\(N+1\\) choices. A legal run over all natural-number indices, with every finite prefix leaving a point uncovered, has number \\(\\aleph_0\\). Its full union may or may not cover \\(G\\).\n\nThe source also observes that the spectrum cannot be \\(\\mathbb Z_{>0}\\cup\\{0\\}\\). If one translate covers \\(G\\), then \\(D=G\\) and every run stops with index \\(0\\).",
+      "title": "Hooshmand’s Problem 2.14(c) on exact spectra of the right subfactor algorithm"
+    },
+    "zh": {
+      "contribution": "形式化两个精确谱、首次覆盖下标和无限运行标记。无限运行只要求每个有限前缀未覆盖。",
+      "credit": "Mohammad Hadi Hooshmand 在 arXiv:2604.08724v1 提出问题 2.14(c)。trureturing 贡献者随后在固定提交 5946c2135a8058501e3e5253290a7f766ae1443c 的 HooshmandProblem214c.result 证明了两个精确谱。",
+      "motivation": "两个谱都要求同一个子集的有限停止指标无上界。问题考察这种现象能否和无限运行并存，以及能否在每条合法运行最终都停止时出现。",
+      "statement": "对 \\(\\mathbb Z_{>0}\\) 和 \\(\\mathbb Z_{>0}\\cup\\{\\aleph_0\\}\\) 这两个谱，分别构造一个无限群 \\(G\\) 与其子集 \\(A\\)，使 \\(A\\) 的右子因子算法（RSFA）数的全体恰为指定的谱。每个谱内的所有要求由同一对 \\(G,A\\) 实现。\n\n令 \\(D=A^{-1}A\\)。首项 \\(g_0\\in G\\) 任取。若已选项的右平移之并尚未覆盖 \\(G\\)，下一项 \\(g_j\\) 必须取在 \\(\\bigcup_{i<j}Dg_i\\) 之外。有限运行的算法数是首次使 \\(Dg_0\\cup\\cdots\\cup Dg_N\\) 覆盖 \\(G\\) 的指标 \\(N\\)，此时共选取 \\(N+1\\) 项。若运行在所有自然数指标上合法，且每个有限前缀都留有未覆盖的点，其算法数为 \\(\\aleph_0\\)。全部右平移之并可以覆盖 \\(G\\)，也可以留有未覆盖的点。\n\n原文还指出，谱不可能是 \\(\\mathbb Z_{>0}\\cup\\{0\\}\\)。若单个右平移覆盖 \\(G\\)，则 \\(D=G\\)，从任何首项出发都在指标 \\(0\\) 停止。",
+      "title": "Hooshmand 问题 2.14(c)：右子因子算法的精确谱"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-003342-C95B-Hooshmand214cRightSubfactorAlgorithmSpectra",
+  "review_scope": {
+    "boundary_cases": "At N = 0 the single translate covers exactly when D = G. Then no subsequent choice is possible. At N = 1 there are two choices. Section 2.2 and Lemma 2.9 use index 0 for a singleton cover, while Corollary 2.13(b) prints 1.",
+    "correspondence": {
+      "conclusion": "All positive finite indices occur and zero does not. An infinite run occurs precisely for the second spectrum.",
+      "correspondence": "Option ℕ represents the finite indices and one infinite marker. Universal equivalences characterize all possible values for each fixed pair G,A.",
+      "definitions": "Section 2.2, pp. 11–12, defines greedy right translates, a first covering index starting at zero, and the infinite-run indicator.",
+      "hypotheses": "The outer quantifier chooses a spectrum. For that spectrum the target chooses an infinite group and one subset.",
+      "reviewer": "site-review-2gzuZS4_DwE_7yHS9tIA0uUrs0cZc9EeUO1CaGT1QvY",
+      "scope": "Both existence requests of part (c) are included. The zero-index sentence is a source observation, also independently checked as a general consequence of a one-translate cover.",
+      "source_statement": "Hooshmand, arXiv:2604.08724v1 §2.2, Problem 2.14(c), printed p. 13, requests Z_{>0} and Z_{>0} ∪ {ℵ₀}, with a zero-index observation."
+    },
+    "dependencies": "The frozen target imports Mathlib.Algebra.Group.Pointwise.Set.Basic and Mathlib.Basic.Finite.Defs. The independently compiled upstream theorem supplies both finite and infinite equivalences.",
+    "domains": "G is an arbitrary infinite group type and A : Set G. Finite index N ranges over ℕ, its run is indexed by Fin (N + 1), and infinite runs are indexed by ℕ.",
+    "nonvacuity": "A positive finite index has a finite cover, which forces A to be nonempty. The constructive witnesses use one fixed nonempty A per Boolean branch.",
+    "preparer": "site-publication-ea5a36050d15f9537c660732c5b59abd2f237df1",
+    "reviewer": "site-review-2gzuZS4_DwE_7yHS9tIA0uUrs0cZc9EeUO1CaGT1QvY",
+    "source_sha256": "813c29ec7e0169949432846210d9dbe257cc240c2ed61dddb401362f350489ff",
+    "target_digest": "bb68d065eee924cdda43c2e61bf70ad56a7784579cc8b16d3178f8f6c21538f8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Hadi Hooshmand"
+    ],
+    "locator": "§2.2, Problem 2.14(c), printed p. 13",
+    "path": "README.md",
+    "prior_credit": "Hooshmand posed Problem 2.14(c) in arXiv:2604.08724v1. The trureturing contributors later proved both exact spectra in D5.S3.Arith.Additive.HooshmandProblem214c.result at 5946c2135a8058501e3e5253290a7f766ae1443c.",
+    "revision": "ea5a36050d15f9537c660732c5b59abd2f237df1",
+    "sha256": "813c29ec7e0169949432846210d9dbe257cc240c2ed61dddb401362f350489ff"
+  },
+  "source_digest": "813c29ec7e0169949432846210d9dbe257cc240c2ed61dddb401362f350489ff",
+  "sources": {
+    "README.md": {
+      "sha256": "813c29ec7e0169949432846210d9dbe257cc240c2ed61dddb401362f350489ff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Group.Pointwise.Set.Basic\nimport Mathlib.Basic.Finite.Defs\n\nopen scoped Pointwise\n\n/-- Each choice after the first avoids the earlier right translates of `A⁻¹ * A`. -/\ndef Hooshmand214c.Greedy {G : Type*} [Group G] {ι : Type*} [LT ι]\n    (A : Set G) (f : ι → G) : Prop :=\n  ∀ ⦃i j : ι⦄, i < j → f j ∉ (A⁻¹ * A) * {f i}\n\ndef Hooshmand214c.Covers {G : Type*} [Group G] {ι : Type*} (A : Set G) (f : ι → G) : Prop :=\n  ∀ x : G, ∃ i : ι, x ∈ (A⁻¹ * A) * {f i}\n\n/-- `some N` is the least covering index, and `none` represents `ℵ₀`. -/\ndef Hooshmand214c.IsRSFANumber {G : Type*} [Group G] (A : Set G) : Option ℕ → Prop\n  | some N =>\n      ∃ f : Fin (N + 1) → G, Hooshmand214c.Greedy A f ∧ Hooshmand214c.Covers A f ∧\n        ∀ n : Fin (N + 1), n.val < N →\n          ∃ x : G, ∀ i ≤ n, x ∉ (A⁻¹ * A) * {f i}\n  | none =>\n      ∃ f : ℕ → G, Hooshmand214c.Greedy A f ∧\n        ∀ n : ℕ, ∃ x : G, ∀ i ≤ n, x ∉ (A⁻¹ * A) * {f i}\n\n/-- Realize each of the two spectra in Hooshmand's Problem 2.14(c). -/\ndef wishpool_target_prop : Prop :=\n  ∀ includeInfinite : Bool, ∃ (G : Type) (_ : Group G) (_ : Infinite G) (A : Set G),\n    ∀ N : Option ℕ, Hooshmand214c.IsRSFANumber A N ↔\n      match N with\n      | some n => 0 < n\n      | none => includeInfinite = true\n",
+    "state": "preparing",
+    "target_digest": "bb68d065eee924cdda43c2e61bf70ad56a7784579cc8b16d3178f8f6c21538f8"
+  },
+  "target_id": "proposition"
+}
