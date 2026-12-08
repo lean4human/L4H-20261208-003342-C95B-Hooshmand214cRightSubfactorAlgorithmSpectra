@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At N = 0 the single translate covers exactly when D = G. Then no subsequent choice is possible. At N = 1 there are two choices. Section 2.2 and Lemma 2.9 use index 0 for a singleton cover, while Corollary 2.13(b) prints 1.",
+      "clause": "exact-two-spectra",
+      "conclusion": "Exactly the positive integers occur in both branches, and the second branch additionally contains the infinite marker.",
+      "definitions": "The two Boolean values select the two spectra displayed in Problem 2.14(c).",
+      "dependencies": "The frozen target imports Mathlib.Algebra.Group.Pointwise.Set.Basic and Mathlib.Basic.Finite.Defs. The independently compiled upstream theorem supplies both finite and infinite equivalences.",
+      "hypotheses": "G is an infinite group and A is a subset of G.",
+      "nonvacuity": "A positive finite index has a finite cover, which forces A to be nonempty. The constructive witnesses use one fixed nonempty A per Boolean branch.",
+      "quantifiers": "Each Boolean branch has its own one fixed infinite group and subset. Every Option ℕ is tested after both witnesses are fixed.",
+      "scope_and_credit": "Mohammad Hadi Hooshmand posed Problem 2.14(c) in arXiv:2604.08724v1. The trureturing contributors later proved both spectra at commit 5946c2135a8058501e3e5253290a7f766ae1443c in D5.S3.Arith.Additive.HooshmandProblem214c.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 0 the single translate covers exactly when D = G. Then no subsequent choice is possible. At N = 1 there are two choices. Section 2.2 and Lemma 2.9 use index 0 for a singleton cover, while Corollary 2.13(b) prints 1.",
+      "clause": "greedy-right-translates",
+      "conclusion": "The next choice is outside the union of all earlier right translates.",
+      "definitions": "The pointwise right translate of A⁻¹ * A by f i is written (A⁻¹ * A) * {f i}.",
+      "dependencies": "The frozen target imports Mathlib.Algebra.Group.Pointwise.Set.Basic and Mathlib.Basic.Finite.Defs. The independently compiled upstream theorem supplies both finite and infinite equivalences.",
+      "hypotheses": "Compare every i < j in the chosen index domain.",
+      "nonvacuity": "A positive finite index has a finite cover, which forces A to be nonempty. The constructive witnesses use one fixed nonempty A per Boolean branch.",
+      "quantifiers": "All earlier indices constrain each later choice. The initial choice is unconstrained.",
+      "scope_and_credit": "Mohammad Hadi Hooshmand posed Problem 2.14(c) in arXiv:2604.08724v1. The trureturing contributors later proved both spectra at commit 5946c2135a8058501e3e5253290a7f766ae1443c in D5.S3.Arith.Additive.HooshmandProblem214c.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 0 the single translate covers exactly when D = G. Then no subsequent choice is possible. At N = 1 there are two choices. Section 2.2 and Lemma 2.9 use index 0 for a singleton cover, while Corollary 2.13(b) prints 1.",
+      "clause": "least-finite-index",
+      "conclusion": "The last index is the first covering index. The exact spectrum condition admits some n precisely when 0 < n.",
+      "definitions": "Covers means each group element belongs to at least one selected right translate.",
+      "dependencies": "The frozen target imports Mathlib.Algebra.Group.Pointwise.Set.Basic and Mathlib.Basic.Finite.Defs. The independently compiled upstream theorem supplies both finite and infinite equivalences.",
+      "hypotheses": "Greedy legality and failure to cover at all smaller indices are required.",
+      "nonvacuity": "A positive finite index has a finite cover, which forces A to be nonempty. The constructive witnesses use one fixed nonempty A per Boolean branch.",
+      "quantifiers": "For every N : ℕ the witness lists exactly N + 1 choices, and every prefix ending before N has an uncovered point.",
+      "scope_and_credit": "Mohammad Hadi Hooshmand posed Problem 2.14(c) in arXiv:2604.08724v1. The trureturing contributors later proved both spectra at commit 5946c2135a8058501e3e5253290a7f766ae1443c in D5.S3.Arith.Additive.HooshmandProblem214c.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 0 the single translate covers exactly when D = G. Then no subsequent choice is possible. At N = 1 there are two choices. Section 2.2 and Lemma 2.9 use index 0 for a singleton cover, while Corollary 2.13(b) prints 1.",
+      "clause": "infinite-marker",
+      "conclusion": "Existence of such a run holds exactly in the true branch.",
+      "definitions": "The Option ℕ constructor none represents the infinite marker ℵ₀.",
+      "dependencies": "The frozen target imports Mathlib.Algebra.Group.Pointwise.Set.Basic and Mathlib.Basic.Finite.Defs. The independently compiled upstream theorem supplies both finite and infinite equivalences.",
+      "hypotheses": "Legality is imposed and each finite prefix leaves a gap. The full union is unrestricted.",
+      "nonvacuity": "A positive finite index has a finite cover, which forces A to be nonempty. The constructive witnesses use one fixed nonempty A per Boolean branch.",
+      "quantifiers": "A single legal f is defined on every natural index, with a witness of noncoverage at each finite prefix.",
+      "scope_and_credit": "Mohammad Hadi Hooshmand posed Problem 2.14(c) in arXiv:2604.08724v1. The trureturing contributors later proved both spectra at commit 5946c2135a8058501e3e5253290a7f766ae1443c in D5.S3.Arith.Additive.HooshmandProblem214c.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 0 the single translate covers exactly when D = G. Then no subsequent choice is possible. At N = 1 there are two choices. Section 2.2 and Lemma 2.9 use index 0 for a singleton cover, while Corollary 2.13(b) prints 1.",
+      "clause": "zero-index-note",
+      "conclusion": "If one translate covers, D = G. Every run then stops at 0, so 0 and a positive index cannot coexist.",
+      "definitions": "The finite predicate at some 0 uses Fin 1 and asks for a single covering translate.",
+      "dependencies": "The frozen target imports Mathlib.Algebra.Group.Pointwise.Set.Basic and Mathlib.Basic.Finite.Defs. The independently compiled upstream theorem supplies both finite and infinite equivalences.",
+      "hypotheses": "Right translation by any element is a bijection of the group.",
+      "nonvacuity": "A positive finite index has a finite cover, which forces A to be nonempty. The constructive witnesses use one fixed nonempty A per Boolean branch.",
+      "quantifiers": "The equivalence includes some 0. The separate general observation applies to any group and subset.",
+      "scope_and_credit": "Mohammad Hadi Hooshmand posed Problem 2.14(c) in arXiv:2604.08724v1. The trureturing contributors later proved both spectra at commit 5946c2135a8058501e3e5253290a7f766ae1443c in D5.S3.Arith.Additive.HooshmandProblem214c.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5e0ba8e6816ca55cb4daa29f2c5b7b27e79fe0aa6f43281fa8bc7ae01a42e705",
+  "repository": "lean4human/L4H-20261208-003342-C95B-Hooshmand214cRightSubfactorAlgorithmSpectra",
+  "reviewer_operation": "site-review-2gzuZS4_DwE_7yHS9tIA0uUrs0cZc9EeUO1CaGT1QvY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript, frozen Chinese registry reading and Lean target agree on both exact spectra and on a shared G,A within each spectrum. The proof of Lemma 2.9 confirms that one choice has N = 0. Example 2.11 confirms that an infinite RSFA sequence may fail to be maximal. The finite predicate explicitly requires the least covering index and the infinite predicate uses noncovering finite prefixes. The final sentence is recorded in both readings and follows because one covering translate forces D = G. The source poses the construction as an open question.",
+  "source_digest": "813c29ec7e0169949432846210d9dbe257cc240c2ed61dddb401362f350489ff",
+  "target_id": "proposition"
+}

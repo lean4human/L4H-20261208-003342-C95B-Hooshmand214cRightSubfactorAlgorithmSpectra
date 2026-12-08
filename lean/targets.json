@@ -24,6 +24,30 @@
           "value": "两个谱都要求同一个子集的有限停止指标无上界。问题考察这种现象能否和无限运行并存，以及能否在每条合法运行最终都停止时出现。"
         }
       },
+      "review": {
+        "boundary_cases": "At N = 0 the single translate covers exactly when D = G. Then no subsequent choice is possible. At N = 1 there are two choices. Section 2.2 and Lemma 2.9 use index 0 for a singleton cover, while Corollary 2.13(b) prints 1.",
+        "correspondence": {
+          "conclusion": "All positive finite indices occur and zero does not. An infinite run occurs precisely for the second spectrum.",
+          "correspondence": "Option ℕ represents the finite indices and one infinite marker. Universal equivalences characterize all possible values for each fixed pair G,A.",
+          "definitions": "Section 2.2, pp. 11–12, defines greedy right translates, a first covering index starting at zero, and the infinite-run indicator.",
+          "hypotheses": "The outer quantifier chooses a spectrum. For that spectrum the target chooses an infinite group and one subset.",
+          "reviewer": "site-review-2gzuZS4_DwE_7yHS9tIA0uUrs0cZc9EeUO1CaGT1QvY",
+          "scope": "Both existence requests of part (c) are included. The zero-index sentence is a source observation, also independently checked as a general consequence of a one-translate cover.",
+          "source_statement": "Hooshmand, arXiv:2604.08724v1 §2.2, Problem 2.14(c), printed p. 13, requests Z_{>0} and Z_{>0} ∪ {ℵ₀}, with a zero-index observation."
+        },
+        "dependencies": "The frozen target imports Mathlib.Algebra.Group.Pointwise.Set.Basic and Mathlib.Basic.Finite.Defs. The independently compiled upstream theorem supplies both finite and infinite equivalences.",
+        "domains": "G is an arbitrary infinite group type and A : Set G. Finite index N ranges over ℕ, its run is indexed by Fin (N + 1), and infinite runs are indexed by ℕ.",
+        "evidence": {
+          "audit_sha256": "1017294fb4e48a19a0e0f3f3762b01f24435c934475b5f76102b6712a6fe01a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5e0ba8e6816ca55cb4daa29f2c5b7b27e79fe0aa6f43281fa8bc7ae01a42e705"
+        },
+        "nonvacuity": "A positive finite index has a finite cover, which forces A to be nonempty. The constructive witnesses use one fixed nonempty A per Boolean branch.",
+        "preparer": "site-publication-ea5a36050d15f9537c660732c5b59abd2f237df1",
+        "reviewer": "site-review-2gzuZS4_DwE_7yHS9tIA0uUrs0cZc9EeUO1CaGT1QvY",
+        "source_sha256": "813c29ec7e0169949432846210d9dbe257cc240c2ed61dddb401362f350489ff",
+        "target_digest": "bb68d065eee924cdda43c2e61bf70ad56a7784579cc8b16d3178f8f6c21538f8"
+      },
       "source": {
         "authors": [
           "Mohammad Hadi Hooshmand"
@@ -34,7 +58,7 @@
         "revision": "ea5a36050d15f9537c660732c5b59abd2f237df1",
         "sha256": "813c29ec7e0169949432846210d9dbe257cc240c2ed61dddb401362f350489ff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bb68d065eee924cdda43c2e61bf70ad56a7784579cc8b16d3178f8f6c21538f8"
     }
   }
